@@ -1,0 +1,9 @@
+# CRT estático: o Concord.exe roda em qualquer Windows 10/11 sem instalar o "Visual C++
+# Redistributable" (dependência faltando é causa comum de "não abre" em PC dos outros).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[env]
+# O libopus oficial compila com CMake; o Visual Studio já traz um. O build-release.ps1 acha
+# o caminho certo com o vswhere e passa CMAKE; este valor só vale se CMAKE não estiver definido.
+CMAKE = { value = "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe", force = false }

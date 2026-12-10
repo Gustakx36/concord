@@ -1,0 +1,65 @@
+[package]
+name = "concord"
+version = "1.4.1"
+edition = "2021"
+description = "Concord para Windows: chat, voz e tela"
+publish = false
+build = "build.rs"
+
+[dependencies]
+concord-shared = { path = "../shared" }
+egui = { version = "0.37", default-features = false }
+# clipboard: Ctrl+C/Ctrl+V nos campos; links: abrir links do chat no navegador
+eframe = { version = "0.37", default-features = false, features = ["wgpu", "default_fonts", "accesskit", "clipboard", "links"] }
+egui_extras = { version = "0.37", default-features = false }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "fs", "io-util"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "stream", "native-tls"] }
+tokio-tungstenite = { version = "0.30", features = ["native-tls"] }
+futures-util = "0.3"
+socket2 = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+str0m = { version = "0.24", default-features = false, features = ["rust-crypto"] }
+cpal = "0.18"
+sonora = "0.2"
+opus-head-sys = "0.3"
+openh264 = "0.9"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+rfd = "0.17"
+arboard = { version = "3", default-features = false, features = ["image-data"] }
+open = "5"
+dirs = "6"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+sha2 = "0.10"
+raw-window-handle = "0.6"
+nnnoiseless = { version = "0.5", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows-core = "0.62"
+windows = { version = "0.62", features = [
+  "Win32_Foundation", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common",
+  "Win32_Graphics_Gdi", "Win32_Media_MediaFoundation", "Win32_Media_Audio", "Win32_Media_KernelStreaming", "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Win32_System_WinRT", "Win32_System_WinRT_Direct3D11",
+  "Win32_System_WinRT_Graphics_Capture", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_UI_HiDpi",
+  "Win32_Graphics_Dwm", "Win32_System_Ole", "Win32_UI_Shell", "Win32_Media_Multimedia",
+  "Win32_Security", "Graphics_Capture", "Graphics_DirectX", "Graphics_DirectX_Direct3D11", "Foundation",
+  "Security_Authorization_AppCapabilityAccess", "Win32_Storage_Xps", "Win32_System_LibraryLoader", "Win32_System_Diagnostics_ToolHelp", "Win32_System_ProcessStatus",
+  "Win32_UI_Shell_Common",
+] }
+
+[dev-dependencies]
+# telas desenhadas pela placa de vídeo sem abrir janela (teste que gera imagem do painel)
+egui_kittest = { version = "0.37", default-features = false, features = ["wgpu"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.dev.package."*"]
+opt-level = 2

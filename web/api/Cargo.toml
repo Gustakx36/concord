@@ -1,0 +1,37 @@
+[package]
+name = "concord-server"
+version = "1.2.1"
+edition = "2021"
+description = "Concord: API, chat, mediador de áudio e tela (WebRTC SFU) e interface web num binário só"
+publish = false
+build = "build.rs"
+
+[dependencies]
+concord-shared = { path = "../../shared" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "io-util", "time", "sync", "signal"] }
+axum = { version = "0.8", features = ["ws"] }
+futures-util = "0.3"
+rusqlite = { version = "0.41", features = ["bundled"] }
+str0m = { version = "0.24", default-features = false, features = ["rust-crypto"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+rand = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+include_dir = "0.7"
+mime_guess = "2"
+bytes = "1"
+tokio-util = { version = "0.7", features = ["io"] }
+percent-encoding = "2"
+socket2 = "0.6"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
